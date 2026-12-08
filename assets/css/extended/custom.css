@@ -11,7 +11,8 @@
   --border: #e8e8e8;
   --bg: #f5f5f5;
   --card-bg: #fff;
-  --header-bg: #0a1e3c;
+  /* 라이트 모드 헤더는 흰색 — 로고(진한 네이비 + 파란 글자)가 흰 배경용으로 디자인됨. */
+  --header-bg: #ffffff;
   --badge-bg: #0a1e3c;
   --badge-text: #fff;
   --radius: 8px;
@@ -28,6 +29,8 @@
   --bg: #111;
   --card-bg: #1a1a1a;
   --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  /* 다크모드 헤더는 네이비 유지 — 흰색 로고 변형(logo-prodrone-white.png)이 나감. */
+  --header-bg: #0a1e3c;
 }
 
 /* ===== 기본 폰트 적용 ===== */
@@ -45,13 +48,50 @@ body, .post-title, .entry-header, h1, h2, h3 {
   background: var(--header-bg) !important;
   border-bottom: 3px solid var(--accent) !important;
 }
+/* 라이트 모드(흰 헤더): 메뉴·토글은 진한 네이비. 로고 글자색(#131e2b)과 맞춤. */
 .header .logo a,
 .header nav a,
 .header .logo span {
-  color: #fff !important;
+  color: #131e2b !important;
 }
 .header nav a:hover {
+  color: var(--accent) !important;
+}
+.header #theme-toggle {
+  color: #131e2b !important;
+}
+/* 다크모드(네이비 헤더): 메뉴·토글은 흰색. */
+:root[data-theme="dark"] .header .logo a,
+:root[data-theme="dark"] .header nav a,
+:root[data-theme="dark"] .header .logo span {
+  color: #fff !important;
+}
+:root[data-theme="dark"] .header nav a:hover {
   color: #aac4ff !important;
+}
+:root[data-theme="dark"] .header #theme-toggle {
+  color: #fff !important;
+}
+
+/* ===== 헤더 로고 ===== */
+/* 이미지 워드마크. 라이트 모드에는 원본(네이비+파랑), 다크모드에는 흰색 변형(흰+파랑). */
+.logo a {
+  display: flex;
+  align-items: center;
+}
+.logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+.logo-img-dark {
+  display: none;
+}
+:root[data-theme="dark"] .logo-img-light {
+  display: none;
+}
+:root[data-theme="dark"] .logo-img-dark {
+  display: block;
 }
 
 /* ===== 홈 전체 래퍼 ===== */
@@ -130,6 +170,7 @@ body.list .nav {
 @media (max-width: 560px) {
   .article-grid { grid-template-columns: 1fr; }
   .hero-title { font-size: 1.35rem; }
+  .logo-img { height: 24px; }
 }
 
 /* ===== 카드 ===== */

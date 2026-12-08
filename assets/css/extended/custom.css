@@ -2,21 +2,25 @@
 /* 폰트는 layouts/partials/extend_head.html의 <link>로 로드한다.
    @import은 다른 CSS 규칙 뒤에 오면 무효가 되어 폰트가 전혀 로딩되지 않았음. */
 
+/* ===== Phase 2 시각 개선 팔레트 (소유자 확정값) ===== */
+/* 라이트: 본문 #20252B, 보조 #737B84, 액센트 #2457A6, 경계 #E5E8EC, 배경 #FFFFFF, 은은한 배경 #F8F9FA.
+   다크모드: 헤더 네이비 #0a1e3c 유지, 본문 밝게, 경계 #2a2a2a 유지, 파란 채움 없음. */
+
 :root {
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --text-primary: #111;
-  --text-secondary: #555;
-  --text-muted: #888;
-  --border: #e8e8e8;
-  --bg: #f5f5f5;
-  --card-bg: #fff;
+  --accent: #2457A6;
+  --accent-hover: #1B4380;
+  --text-primary: #20252B;
+  --text-secondary: #737B84;
+  --text-muted: #737B84;
+  --border: #E5E8EC;
+  --bg: #FFFFFF;
+  --bg-subtle: #F8F9FA;
+  --card-bg: #FFFFFF;
   /* 라이트 모드 헤더는 흰색 — 로고(진한 네이비 + 파란 글자)가 흰 배경용으로 디자인됨. */
   --header-bg: #ffffff;
   --badge-bg: #0a1e3c;
   --badge-text: #fff;
-  --radius: 8px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --radius: 3px;
 }
 
 /* 다크모드: 테마 토글은 html의 data-theme 속성만 바꾸므로
@@ -27,8 +31,8 @@
   --text-muted: #666;
   --border: #2a2a2a;
   --bg: #111;
+  --bg-subtle: #222222;
   --card-bg: #1a1a1a;
-  --shadow: 0 2px 12px rgba(0,0,0,0.3);
   /* 다크모드 헤더는 네이비 유지 — 흰색 로고 변형(logo-prodrone-white.png)이 나감. */
   --header-bg: #0a1e3c;
 }
@@ -39,26 +43,41 @@ body, .post-title, .entry-header, h1, h2, h3 {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: #dbe2ea;
+  color: #20252B;
+}
+:root[data-theme="dark"] ::selection {
+  background: #2e3a4a;
+  color: #f0f0f0;
 }
 
 /* ===== 헤더 ===== */
 .header {
   background: var(--header-bg) !important;
-  border-bottom: 3px solid var(--accent) !important;
+  border-bottom: 1px solid var(--border) !important;
 }
-/* 라이트 모드(흰 헤더): 메뉴·토글은 진한 네이비. 로고 글자색(#131e2b)과 맞춤. */
+/* 라이트 모드(흰 헤더): 메뉴·토글은 본문색. */
 .header .logo a,
 .header nav a,
 .header .logo span {
-  color: #131e2b !important;
+  color: var(--text-primary) !important;
 }
 .header nav a:hover {
-  color: var(--accent) !important;
+  color: #0a1e3c !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .header #theme-toggle {
-  color: #131e2b !important;
+  color: var(--text-primary) !important;
+}
+/* 가벼운 내비 타이포 */
+#menu a {
+  font-weight: 500;
+}
+/* 활성 메뉴: 은은한 네이비 밑줄 */
+#menu a span.active {
+  border-bottom: 2px solid #0a1e3c;
+  padding-bottom: 2px;
 }
 /* 다크모드(네이비 헤더): 메뉴·토글은 흰색. */
 :root[data-theme="dark"] .header .logo a,
@@ -67,7 +86,12 @@ body, .post-title, .entry-header, h1, h2, h3 {
   color: #fff !important;
 }
 :root[data-theme="dark"] .header nav a:hover {
-  color: #aac4ff !important;
+  color: #c7d3e8 !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dark"] #menu a span.active {
+  border-bottom-color: #c7d3e8;
 }
 :root[data-theme="dark"] .header #theme-toggle {
   color: #fff !important;
@@ -93,6 +117,13 @@ body, .post-title, .entry-header, h1, h2, h3 {
 :root[data-theme="dark"] .logo-img-dark {
   display: block;
 }
+/* PaperMod 기본 .logo a img 규칙(transform: translate(0,-10%), radius 6px, 오른쪽 여백 8px) 리셋.
+   로고가 약 3px 위로 쏠리고 둥글게 보이는 것을 바로잡는다. */
+.logo a img {
+  transform: none;
+  border-radius: 0;
+  margin-inline-end: 0;
+}
 
 /* ===== 홈 전체 래퍼 ===== */
 .home-wrap {
@@ -114,11 +145,10 @@ body.list .nav {
 
 /* ===== 히어로 카드 ===== */
 .hero-card {
-  margin-bottom: 40px;
+  margin-bottom: 48px;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--card-bg);
-  box-shadow: var(--shadow);
 }
 .hero-link {
   display: block;
@@ -134,10 +164,12 @@ body.list .nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
 }
-.hero-card:hover .hero-image img {
-  transform: scale(1.03);
+.hero-card:hover .hero-title {
+  color: #0a1e3c;
+}
+:root[data-theme="dark"] .hero-card:hover .hero-title {
+  color: #c7d3e8;
 }
 .hero-body {
   padding: 24px 28px 28px;
@@ -161,7 +193,7 @@ body.list .nav {
 .article-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
 
 @media (max-width: 900px) {
@@ -174,17 +206,18 @@ body.list .nav {
 }
 
 /* ===== 카드 ===== */
+/* 그림자·호버 들뜸·이미지 확대 없음. 1px 경계만으로 구분하고 호버는 제목 색만 살짝 바꾼다. */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+.card:hover .card-title {
+  color: #0a1e3c;
+}
+:root[data-theme="dark"] .card:hover .card-title {
+  color: #c7d3e8;
 }
 .card-link {
   display: block;
@@ -194,7 +227,7 @@ body.list .nav {
 }
 .card-image {
   width: 100%;
-  aspect-ratio: 16/10;
+  aspect-ratio: 16/9;
   overflow: hidden;
   background: var(--border);
 }
@@ -202,16 +235,12 @@ body.list .nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
-}
-.card:hover .card-image img {
-  transform: scale(1.05);
 }
 .card-body {
   padding: 14px 16px 18px;
 }
 .card-title {
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -0.01em;
@@ -234,16 +263,10 @@ body.list .nav {
 }
 
 /* ===== 카테고리 뱃지 ===== */
+/* 카테고리 시스템이 없어 하드코딩된 "뉴스" 배지는 숨김.
+   실제 카테고리로 교체하려면 파이프라인 front matter 결정이 필요하므로 Phase 2로 넘긴다. */
 .cat-badge {
-  display: inline-block;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 2px 8px;
-  border-radius: 3px;
-  text-transform: uppercase;
+  display: none;
 }
 
 /* ===== 날짜 ===== */
@@ -254,25 +277,116 @@ body.list .nav {
   margin-top: 8px;
 }
 
+/* ===== /posts/ 목록 행 썸네일 ===== */
+/* 홈 카드와 같은 16/9로 통일 (PaperMod 기본 행은 비율 지정 없음).
+   선택자는 라이브 /posts/ HTML에서 확인: article.post-entry > figure.entry-cover > img */
+.post-entry .entry-cover {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.post-entry .entry-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ===== 포스트 본문 ===== */
+/* ===== 기사·정적 페이지 제목 ===== */
+/* PaperMod 기본 40px에서 축소 (기사 h1, 소개·문의·개인정보·약관 제목 공통) */
+.post-title {
+  font-size: 30px;
+  line-height: 1.35;
+}
 .post-content img {
   max-width: 100%;
-  border-radius: 6px;
+  border-radius: 3px;
   margin: 16px auto;
   display: block;
 }
+.post-content figure {
+  margin: 24px 0;
+}
+.post-content figcaption {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 8px;
+}
 .post-content h2 {
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid #0a1e3c;
   padding-left: 12px;
   margin: 32px 0 16px;
 }
+:root[data-theme="dark"] .post-content h2 {
+  border-left-color: #c7d3e8;
+}
+.post-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 28px 0 12px;
+  color: var(--text-primary);
+}
 .post-content a {
-  color: var(--accent);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  /* PaperMod 기본 .post-content a의 box-shadow: 0 1px 밑줄을 끈다.
+     안 끄면 text-decoration 밑줄과 겹쳐 이중선이 된다. */
+  box-shadow: none;
 }
 .post-content a:hover {
-  color: var(--accent-hover);
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+:root[data-theme="dark"] .post-content a:hover {
+  color: #8fb0e8;
+}
+/* 기사 리드(첫 문단): 본문과 구분 */
+.post-content > p:first-of-type {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+/* 본문 문단 간격 */
+.post-content p {
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+/* 관련 기사 목록(본문 내 "관련 기사" h2 바로 뒤 ul) 여백 정리 */
+.post-content h2[id$="관련-기사"] + ul {
+  margin-bottom: 24px;
+}
+.post-content h2[id$="관련-기사"] + ul li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+/* 본문 내 구분선 */
+.post-content hr {
+  margin: 32px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+/* 문의 페이지 이메일 링크(Cloudflare 난독화 링크 포함)를 은은한 버튼형으로 */
+.post-content a[href^="mailto:"],
+.post-content a[href*="l/email-protection"] {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: none;
+  font-weight: 600;
+}
+.post-content a[href^="mailto:"]:hover,
+.post-content a[href*="l/email-protection"]:hover {
+  border-color: var(--text-primary);
+  background: var(--bg-subtle);
+  text-decoration: none;
 }
 
 /* ===== 페이지네이션 ===== */
@@ -289,9 +403,8 @@ body.list .nav {
   margin: 0;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 6px;
-  box-shadow: var(--shadow);
   max-width: 100%;
   overflow-x: auto;
 }
@@ -304,7 +417,7 @@ body.list .nav {
   width: auto;
   height: 36px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 3px;
   font-size: 12px;
   font-weight: 600;
   font-family: 'Pretendard', sans-serif;
@@ -317,16 +430,16 @@ body.list .nav {
 }
 
 .page-item .page-link:hover {
-  background: var(--accent);
-  color: #fff;
-  transform: translateY(-1px);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
 .page-item.active .page-link {
-  background: var(--accent);
-  color: #fff;
+  background: transparent;
+  color: var(--text-primary);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .page-item.disabled .page-link {
@@ -347,7 +460,27 @@ body.list .nav {
     height: 32px;
     padding: 0 8px;
     font-size: 12px;
-    border-radius: 6px;
+    border-radius: 3px;
+  }
+  /* 모바일에서는 처음/마지막 버튼을 숨겨 필 내부 스크롤 방지
+     (라이브 홈페이지 HTML 확인: 첫 번째 li가 First, 마지막 li가 Last) */
+  .pagination .page-item:first-child,
+  .pagination .page-item:last-child {
+    display: none;
+  }
+  .pagination-wrap {
+    margin: 32px 0 48px;
+  }
+  /* 모바일 메뉴: 가로 스크롤 대신 2줄 래핑
+     (라이브 헤더 HTML 확인: ul#menu > li 5개) */
+  #menu {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    white-space: normal;
+    row-gap: 2px;
+  }
+  #menu li a {
+    font-size: 13px;
   }
 }
 
@@ -383,12 +516,15 @@ body.list .nav {
   color: var(--text-secondary);
   text-decoration: none;
   transition: all 0.18s ease;
-  box-shadow: var(--shadow);
 }
 
 .back-btn:hover {
-  background: var(--accent);
+  background: #0a1e3c;
   color: #fff;
-  border-color: var(--accent);
-  transform: translateX(-2px);
+  border-color: #0a1e3c;
+}
+:root[data-theme="dark"] .back-btn:hover {
+  background: #c7d3e8;
+  border-color: #c7d3e8;
+  color: #0a1e3c;
 }

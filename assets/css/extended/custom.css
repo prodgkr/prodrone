@@ -108,8 +108,10 @@ body, .post-title, .entry-header, h1, h2, h3 {
   width: auto;
   display: block;
 }
-.logo-img-dark {
-  display: none;
+/* PaperMod .logo a img{display:inline} (0,1,2) beats .logo-img-dark (0,1,0);
+   qualify the selector so the dark logo is really hidden in light mode. */
+.logo a img.logo-img-dark {
+   display: none;
 }
 :root[data-theme="dark"] .logo-img-light {
   display: none;

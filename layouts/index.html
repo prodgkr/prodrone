@@ -14,7 +14,7 @@
       {{- $img := .image }}
       {{- if $img }}
       <div class="hero-image">
-        <img src="{{ $img | absURL }}" alt="{{ $hero.Title }}" loading="lazy">
+        <img src="{{ $img | absURL }}" alt="{{ $hero.Title }}" loading="eager" fetchpriority="high">
       </div>
       {{- end }}
       {{- end }}
@@ -33,11 +33,12 @@
     {{- range $rest }}
     <article class="card">
       <a href="{{ .Permalink }}" class="card-link">
+        {{- $cardTitle := .Title }}
         {{- with .Params.cover }}
         {{- $img := .image }}
         {{- if $img }}
         <div class="card-image">
-          <img src="{{ $img | absURL }}" alt="{{ .Title }}" loading="lazy">
+          <img src="{{ $img | absURL }}" alt="{{ $cardTitle }}" loading="lazy">
         </div>
         {{- end }}
         {{- end }}

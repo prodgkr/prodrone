@@ -1,3 +1,18 @@
+{{- if and .IsPage (eq .Section "posts") }}
+{{- $related := first 6 (where (where .Site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink) }}
+<nav class="related-posts" aria-label="최신 기사">
+  <h2>최신 기사</h2>
+  <ul>
+    {{- range $related }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+<div class="post-nav">
+  {{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">← 이전 기사: {{ .Title }}</a>{{ end }}
+  {{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">다음 기사: {{ .Title }} →</a>{{ end }}
+</div>
+{{- end }}
 {{- if .IsPage }}
 <div class="back-to-list">
   <a href="{{ "/" | relURL }}" class="back-btn">← 목록으로</a>

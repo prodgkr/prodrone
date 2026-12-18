@@ -1,0 +1,15 @@
+# proDRONE.kr
+
+> proDRONE.kr은 한국 독자를 대상으로 드론·카메라 최신 뉴스를 전하는 사이트입니다. 일본 drone.jp 등 해외 드론 업계 소식을 한국어로 번역·정리해 매일 발행합니다.
+
+## 핵심 페이지
+
+- [홈](https://prodrone.kr/): 최신 드론·카메라 뉴스
+- [기사 목록](https://prodrone.kr/posts/): 전체 기사 아카이브
+- [카테고리](https://prodrone.kr/categories/): 주제별 기사 분류
+- [소개](https://prodrone.kr/about/): 사이트 소개
+- [문의](https://prodrone.kr/contact/): 연락처
+
+## 사이트맵
+
+- [sitemap.xml](https://prodrone.kr/sitemap.xml): 전체 URL 목록

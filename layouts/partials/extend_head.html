@@ -10,3 +10,15 @@
   gtag('js', new Date());
   gtag('config', 'G-LFR0XHYNSD');
 </script>
+
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "proDRONE.kr",
+  "url": "https://prodrone.kr",
+  "description": "proDRONE.kr은 글로벌 드론·로보틱스·항공우주 동향을 한국 시장의 관점에서 전하는 한국 드론 전문 미디어입니다."
+}
+</script>
+{{- end }}

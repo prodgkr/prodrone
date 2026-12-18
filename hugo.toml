@@ -2,17 +2,17 @@ baseURL = "https://prodrone.kr"
 languageCode = "ko-KR"
 defaultContentLanguage = "ko"
 defaultContentLanguageInSubdir = false
-title = "proDRONE.kr"
+title = "proDRONE.kr | 한국 드론 전문 미디어"
 theme = "PaperMod"
 
 [pagination]
   pagerSize = 10
 
 [author]
-  name = "ProDrone"
+  name = "proDRONE.kr 편집팀"
 
 [params]
-  description = "드론/카메라 최신 뉴스"
+  description = "proDRONE.kr은 글로벌 드론·로보틱스·항공우주 동향을 한국 시장의 관점에서 전하는 한국 드론 전문 미디어입니다."
   defaultTheme = "auto"
 
 [params.cover]

@@ -54,7 +54,7 @@ PRONEWS_BASE_URL       = "https://drone.jp"
 POSTED_ARTICLES_FILE   = "posted_articles_drone.json"
 FORCE_UPDATE           = os.environ.get("FORCE_UPDATE", "false").lower() == "true"
 DAILY_LIMIT            = 10
-ARCHIVE_MAX_PAGES      = 20
+ARCHIVE_MAX_PAGES      = 40
 
 # Hugo 사이트 레포 설정
 HUGO_SITE_REPO         = os.environ.get("HUGO_SITE_REPO", "prodgkr/prodrone")
